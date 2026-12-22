@@ -1,36 +1,43 @@
-# Начальные суммы доходов и расходов
-income = 0
-consumption = 0
+menu_title = "-Financial Manager-"
+total_income = 0  # Общая сумма доходов
+total_expenses = 0  # Общая сумма расходов
+
 while True:
-    print("-Financial Manager-")
+    print(menu_title.center(30))
     print("Выберите действие:")
-    print("доход - добавить доход")
+    print()
+    print("доход  - добавить доход")
     print("расход - добавить расход")
     print("баланс - посмотреть баланс")
-    print("выход - завершить программу")
+    print("выход  - завершить программу")
+    print()
 
-    operation_type = input("Введите команду: ")
-    if operation_type == "выход":
+    command = input("Введите команду: ").strip().casefold()
+
+    if command == "выход":
         break
-    if operation_type == "баланс":
-        print("Текущий баланс: ", income - consumption)
+
+    if command == "баланс":
+        balance = total_income - total_expenses  # Текущий баланс
+        formatted_balance = f"{balance:,.2f}".replace(",", " ")
+        print(f"Текущий баланс: {formatted_balance}")
         continue
-    if (
-        operation_type != "доход"
-        and operation_type != "расход"
-        and operation_type != "баланс"
-        and operation_type != "выход"
-    ):
+
+    if command != "доход" and command != "расход":
         print("Неизвестная команда")
         continue
-    # Повторяем ввод, пока сумма не станет положительной
-    amount = int(input("Введите число больше 0: "))
-    while amount <= 0:
-        amount = int(input("Введите число больше 0: "))
 
-    if operation_type == "доход":
-        income += amount
-        print("Доход добавлен: ", income)
-    elif operation_type == "расход":
-        consumption += amount
-        print("Расход добавлен: ", consumption)
+    while True:
+        # Сумма текущей операции
+        amount = float(input("Введите число больше 0: ").replace(",", "."))
+        if amount > 0:
+            break
+
+    formatted_amount = f"{amount:,.2f}".replace(",", " ")
+
+    if command == "доход":
+        total_income += amount
+        print(f"Доход добавлен: {formatted_amount}")
+    elif command == "расход":
+        total_expenses += amount
+        print(f"Расход добавлен: {formatted_amount}")
